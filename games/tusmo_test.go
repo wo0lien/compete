@@ -18,6 +18,14 @@ func TestTusmoFixtures(t *testing.T) {
 		Game: "tusmo", PuzzleID: 70, Tiebreak: new(21),
 		Detail: map[string]any{"grid": strings.TrimSuffix(strings.Repeat("🟥🟥🟥⬛⬛🟨🟨🟨\n", 6), "\n")},
 	}})
+	// Past 10 minutes Tusmo prints ">10:00"; the cap is the tiebreak.
+	checkFixture(t, "tusmo/over-time.txt", []Result{{
+		Game: "tusmo", PuzzleID: 137, Score: new(6), Tiebreak: new(600),
+		Detail: map[string]any{
+			"grid":    "🟥⬛🟥⬛🟨⬛⬛🟥⬛\n🟥🟥🟥🟨⬛⬛⬛⬛🟨\n🟥🟨⬛⬛⬛⬛⬛🟨⬛\n🟥🟥⬛⬛⬛🟨⬛🟨⬛\n🟥🟥🟥⬛🟨🟥🟥🟥🟥\n🟥🟥🟥🟥🟥🟥🟥🟥🟥",
+			"top_pct": 91,
+		},
+	}})
 }
 
 // Review Focus 1: lowercase header, CRLF and U+FE0F as pasted from iOS.

@@ -2,7 +2,7 @@ package games
 
 import "regexp"
 
-var tusmoRe = regexp.MustCompile(`(?i)^TUSMO #(\d+) ([1-6X])/6 - (\d+):(\d\d)(?: - top (\d+)%)?`)
+var tusmoRe = regexp.MustCompile(`(?i)^TUSMO #(\d+) ([1-6X])/6 - >?(\d+):(\d\d)(?: - top (\d+)%)?`)
 
 var tusmo = Game{ID: "tusmo", Name: "Tusmo", URL: "https://www.tusmo.xyz", Lang: "fr",
 	Tags: []string{"words", "french"}, ScoreFmt: "%d/6", Fail: "X/6", TiebreakKind: "time", Parse: parseTusmo,
