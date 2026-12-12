@@ -3,6 +3,16 @@
 # release.yml refuses a vX.Y.Z tag without its entry here.
 
 [[release]]
+version = "v0.1.20"
+date = "2026-12-12"
+en = [
+  "Tusmo results that took more than 10 minutes (« >10:00 ») are accepted again.",
+]
+fr = [
+  "Les résultats Tusmo de plus de 10 minutes (« >10:00 ») sont de nouveau acceptés.",
+]
+
+[[release]]
 version = "v0.1.19"
 date = "2026-10-27"
 en = [
