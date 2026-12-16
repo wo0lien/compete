@@ -3,6 +3,16 @@
 # release.yml refuses a vX.Y.Z tag without its entry here.
 
 [[release]]
+version = "v0.1.21"
+date = "2026-12-16"
+en = [
+  "Songless results count in the race again: its main category is now « Top Hits » (it was « All »).",
+]
+fr = [
+  "Les résultats Songless comptent de nouveau dans la course : sa catégorie principale s'appelle maintenant « Top Hits » (avant « All »).",
+]
+
+[[release]]
 version = "v0.1.20"
 date = "2026-12-12"
 en = [
