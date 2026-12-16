@@ -113,7 +113,7 @@ func TestSeasonCounting(t *testing.T) {
 	if se.Number != 1 || se.Start != "2026-10-06" || se.N != 18 || len(se.Racers) != 3 {
 		t.Fatalf("first read = %+v, want season 1 from 2026-10-06, N 18, 3 racers", se)
 	}
-	c.add(t, c.alice, res("tusmo", "", 70, new(2), nil), res("songless", "All", 404, new(1), nil))
+	c.add(t, c.alice, res("tusmo", "", 70, new(2), nil), res("songless", "Top Hits", 404, new(1), nil))
 	c.add(t, c.bob, res("tusmo", "", 70, new(4), nil))
 	c.add(t, c.dave, res("tusmo", "", 70, new(1), nil))
 	if got := points3(t, mustSeason(t, c)); got["alice"] != 0 || got["bob"] != 0 {
@@ -181,11 +181,11 @@ func TestSeasonOneVariantPerGame(t *testing.T) {
 	mustSeason(t, c)
 	travle, _ := games.ByID("travle")
 	fra, _ := travle.Today("fra", fixtureDay)
-	c.add(t, c.alice, res("songless", "All", 404, new(2), nil), res("songless", "Rock", 404, new(1), nil),
+	c.add(t, c.alice, res("songless", "Top Hits", 404, new(2), nil), res("songless", "Rock", 404, new(1), nil),
 		res("travle", "", 1392, new(0), nil), res("travle", "fra", fra, new(0), nil))
 	c.s.Now = func() time.Time { return day(1) }
 	if got := points3(t, mustSeason(t, c)); got["alice"] != 6 {
-		t.Fatalf("alice %d, want 3 for Songless [All] + 3 for Travle's world map", got["alice"])
+		t.Fatalf("alice %d, want 3 for Songless [Top Hits] + 3 for Travle's world map", got["alice"])
 	}
 }
 
@@ -224,7 +224,7 @@ func TestSeasonGamesChangeKeepsN(t *testing.T) {
 		t.Fatal(err)
 	}
 	n := mustSeason(t, c).N
-	c.add(t, c.alice, res("songless", "All", 404, new(1), nil))
+	c.add(t, c.alice, res("songless", "Top Hits", 404, new(1), nil))
 	c.s.Now = func() time.Time { return day(1) }
 	if got := points3(t, mustSeason(t, c)); got["alice"] != 3 {
 		t.Fatalf("songless counted: alice %d, want 3", got["alice"])

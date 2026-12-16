@@ -33,8 +33,8 @@ func TestOpenMigratesOnceAndEnablesForeignKeys(t *testing.T) {
 		var version, fk int
 		s.db.QueryRow("PRAGMA user_version").Scan(&version)
 		s.db.QueryRow("PRAGMA foreign_keys").Scan(&fk)
-		if version != 7 || fk != 1 {
-			t.Fatalf("user_version=%d foreign_keys=%d, want 7 1", version, fk)
+		if version != 8 || fk != 1 {
+			t.Fatalf("user_version=%d foreign_keys=%d, want 8 1", version, fk)
 		}
 		s.Close()
 	}
@@ -101,5 +101,40 @@ func TestMigrateSeedsBadges(t *testing.T) {
 	}
 	if seen < time.Now().Unix()-60 {
 		t.Errorf("badges_seen_at = %d, want about now", seen)
+	}
+}
+
+// Migration 008 moves past Songless "All" results to "Top Hits", its new name,
+// so they share a board with new pastes. Other categories and games stay.
+func TestMigrateRenamesSonglessAll(t *testing.T) {
+	path := filepath.Join(t.TempDir(), "test.db")
+	s, err := Open(path)
+	if err != nil {
+		t.Fatal(err)
+	}
+	alice := mustUser(t, s, "alice")
+	s.AddResults(alice.ID, "raw", []games.Result{
+		{Game: "songless", Variant: "All", PuzzleID: 404, Score: new(1)},
+		{Game: "songless", Variant: "Rock", PuzzleID: 404, Score: new(2)},
+		{Game: "travle", Variant: "All", PuzzleID: 1, Score: new(3)},
+	})
+	s.db.Exec(`PRAGMA user_version = 7`)
+	s.Close()
+	if s, err = Open(path); err != nil {
+		t.Fatal(err)
+	}
+	defer s.Close()
+	rows, err := s.db.Query(`SELECT game || '/' || variant FROM results ORDER BY id`)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var got []string
+	for rows.Next() {
+		var v string
+		rows.Scan(&v)
+		got = append(got, v)
+	}
+	if want := []string{"songless/Top Hits", "songless/Rock", "travle/All"}; !reflect.DeepEqual(got, want) {
+		t.Fatalf("got %v, want %v", got, want)
 	}
 }

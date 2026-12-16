@@ -32,7 +32,7 @@ type Game struct {
 	// variant is its own game (Travle maps) with its own card.
 	VariantsInOneCard bool
 	// MainVariant is the one variant the season race scores, so each game is
-	// one puzzle a day ("" = the plain puzzle; Songless: "All").
+	// one puzzle a day ("" = the plain puzzle; Songless: "Top Hits").
 	MainVariant string
 	Parse       func(text string) []Result                      // nil = not this game
 	show        func(score int) string                          // nil = ScoreFmt
