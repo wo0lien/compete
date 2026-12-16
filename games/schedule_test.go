@@ -25,7 +25,7 @@ func TestToday(t *testing.T) {
 		{"tusmo", "", "2026-10-08T23:59:59Z", 72, true}, // resets at 00:00 UTC
 		{"tusmo", "", "2026-10-09T00:00:00Z", 73, true},
 		{"songless", "Rock", "2026-10-09T12:00:00Z", 407, true},
-		{"songless", "All", "2026-10-06T12:00:00Z", 404, true},
+		{"songless", "Top Hits", "2026-10-06T12:00:00Z", 404, true},
 		{"songless", "", "2026-10-09T03:59:59Z", 406, true}, // 23:59 in New York (EDT)
 		{"songless", "", "2026-10-09T04:00:00Z", 407, true},
 		{"songless", "", "2026-11-15T04:59:59Z", 443, true}, // EST after 2026-11-01: reset at 05:00 UTC

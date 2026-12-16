@@ -15,6 +15,21 @@ func TestSonglessFixture(t *testing.T) {
 	})
 }
 
+// From #475 the main category is "Top Hits"; ⬜⬜🟥⬜⬜ never found the song: a fail.
+func TestSonglessTopHitsFixture(t *testing.T) {
+	grid := func(g string) map[string]any { return map[string]any{"grid": g} }
+	checkFixture(t, "songless/475.txt", []Result{
+		{Game: "songless", Variant: "Top Hits", PuzzleID: 475, Detail: grid("⬜⬜🟥⬜⬜")},
+		{Game: "songless", Variant: "Pop", PuzzleID: 475, Detail: grid("⬜⬜⬜⬜⬜")},
+		{Game: "songless", Variant: "Rock", PuzzleID: 475, Detail: grid("⬜⬜⬜⬜⬜")},
+		{Game: "songless", Variant: "Hip Hop", PuzzleID: 475, Detail: grid("⬜⬜⬜⬜⬜")},
+		{Game: "songless", Variant: "EDM", PuzzleID: 475, Detail: grid("⬜⬜⬜⬜⬜")},
+	})
+	if songless.MainVariant != "Top Hits" {
+		t.Fatalf("MainVariant = %q, want Top Hits: the race would score no Songless result", songless.MainVariant)
+	}
+}
+
 // Review Focus 1: wrong guesses (🟥), U+FE0F after ⬛ and CRLF.
 func TestSonglessMessyPaste(t *testing.T) {
 	got := Parse("Songless #405\r\n\r\n🟥🟨🟩⬛️⬛️ [Pop]\r\n")

@@ -10,8 +10,8 @@ func TestLeaderboardCountsClosedPuzzlesOnly(t *testing.T) { // Review Focus 5
 	c.s.Now = func() time.Time { return fixtureDay.Add(48 * time.Hour) } // Tusmo #72 is today
 	c.add(t, c.alice, res("tusmo", "", 70, new(2), nil), res("tusmo", "", 71, nil, nil), res("tusmo", "", 72, new(1), nil))
 	c.add(t, c.bob, res("tusmo", "", 70, new(3), nil), res("tusmo", "", 71, new(4), nil))
-	c.add(t, c.dave, res("tusmo", "", 70, new(1), nil))         // outsider: must not steal alice's win
-	c.add(t, c.carol, res("songless", "All", 404, new(1), nil)) // only an open puzzle: no stats yet
+	c.add(t, c.dave, res("tusmo", "", 70, new(1), nil))              // outsider: must not steal alice's win
+	c.add(t, c.carol, res("songless", "Top Hits", 404, new(1), nil)) // only an open puzzle: no stats yet
 	// not a game of the group: no stats at all
 	c.add(t, c.bob, res("travle", "usa", 1, new(0), nil), res("travle", "usa", 2, new(0), nil))
 

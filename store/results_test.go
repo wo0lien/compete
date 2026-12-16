@@ -51,7 +51,7 @@ func names(b Board) []string {
 
 func TestAddResultsSkipsDuplicates(t *testing.T) { // Review Focus 2
 	c := newCrew(t)
-	all, rock, hiphop := res("songless", "All", 404, new(3), nil), res("songless", "Rock", 404, new(2), nil), res("songless", "Hip Hop", 404, nil, nil)
+	all, rock, hiphop := res("songless", "Top Hits", 404, new(3), nil), res("songless", "Rock", 404, new(2), nil), res("songless", "Hip Hop", 404, nil, nil)
 	if added, err := c.s.AddResults(c.alice.ID, "raw", []games.Result{all, rock}); err != nil || len(added) != 2 {
 		t.Fatalf("first share: added %d, err %v", len(added), err)
 	}
@@ -124,10 +124,10 @@ func TestBoardPerfectBeatsZero(t *testing.T) {
 
 func TestRevealIsPerVariant(t *testing.T) { // Review Focus 4
 	c := newCrew(t)
-	c.add(t, c.bob, res("songless", "All", 404, new(1), nil), res("songless", "Rock", 404, new(1), nil))
+	c.add(t, c.bob, res("songless", "Top Hits", 404, new(1), nil), res("songless", "Rock", 404, new(1), nil))
 	c.add(t, c.alice, res("songless", "Rock", 404, new(2), nil))
 	rock, _ := c.s.Board(c.g.ID, c.alice.ID, "songless", "Rock", 404)
-	all, _ := c.s.Board(c.g.ID, c.alice.ID, "songless", "All", 404)
+	all, _ := c.s.Board(c.g.ID, c.alice.ID, "songless", "Top Hits", 404)
 	if !rock.Revealed || all.Revealed {
 		t.Fatalf("Rock revealed=%v (want true), All revealed=%v (want false)", rock.Revealed, all.Revealed)
 	}
@@ -139,8 +139,8 @@ func TestCurrentBoardsAndPuzzles(t *testing.T) {
 	c.add(t, c.bob, res("tusmo", "", 69, new(3), nil))
 	c.add(t, c.carol, res("tusmo", "", 70, new(3), nil))
 	c.add(t, c.bob, res("travle", "usa", 1205, new(0), nil))
-	c.add(t, c.dave, res("tusmo", "", 71, new(1), nil))       // outsider must not move "current"
-	c.add(t, c.bob, res("songless", "All", 404, new(3), nil)) // not a game of the group: no board
+	c.add(t, c.dave, res("tusmo", "", 71, new(1), nil))            // outsider must not move "current"
+	c.add(t, c.bob, res("songless", "Top Hits", 404, new(3), nil)) // not a game of the group: no board
 	bs, err := c.s.CurrentBoards(c.g.ID, c.alice.ID)
 	if err != nil {
 		t.Fatal(err)
@@ -265,16 +265,16 @@ func TestCurrentBoardUnscheduled(t *testing.T) {
 // the member played recently; unscheduled variants and stale games are left out.
 func TestToPlay(t *testing.T) {
 	c := newCrew(t)
-	c.add(t, c.alice, res("tusmo", "", 69, new(3), nil))            // yesterday
-	c.add(t, c.alice, res("travle", "challenge", 140, new(0), nil)) // no schedule
-	c.add(t, c.alice, res("songless", "Rock", 404, new(2), nil))    // today
-	c.add(t, c.alice, res("songless", "All", 403, new(2), nil))     // yesterday
+	c.add(t, c.alice, res("tusmo", "", 69, new(3), nil))             // yesterday
+	c.add(t, c.alice, res("travle", "challenge", 140, new(0), nil))  // no schedule
+	c.add(t, c.alice, res("songless", "Rock", 404, new(2), nil))     // today
+	c.add(t, c.alice, res("songless", "Top Hits", 403, new(2), nil)) // yesterday
 	got, err := c.s.ToPlay(c.alice.ID)
 	if err != nil || !reflect.DeepEqual(got, []string{"tusmo", "songless"}) {
 		t.Fatalf("ToPlay = %v, %v; want [tusmo songless]", got, err)
 	}
 	c.add(t, c.alice, res("tusmo", "", 70, new(3), nil))
-	c.add(t, c.alice, res("songless", "All", 404, new(4), nil))
+	c.add(t, c.alice, res("songless", "Top Hits", 404, new(4), nil))
 	if got, _ := c.s.ToPlay(c.alice.ID); len(got) != 0 {
 		t.Fatalf("after playing today: ToPlay = %v, want none", got)
 	}
@@ -360,7 +360,7 @@ func TestToPlayGroupGames(t *testing.T) {
 		t.Fatalf("dave after playing = %v, want none", got)
 	}
 	// an own game outside any group still shows (alice: songless yesterday)
-	c.add(t, c.alice, res("songless", "All", 403, new(2), nil))
+	c.add(t, c.alice, res("songless", "Top Hits", 403, new(2), nil))
 	if got, _ := c.s.ToPlay(c.alice.ID); !reflect.DeepEqual(got, []string{"tusmo", "songless"}) {
 		t.Fatalf("alice = %v, want [tusmo songless]", got)
 	}

@@ -13,12 +13,12 @@ import (
 // one card per board.
 func TestCardsGroupVariants(t *testing.T) {
 	boards := []store.Board{
-		{Game: "songless", Variant: "All", PuzzleID: 410, Revealed: true},
+		{Game: "songless", Variant: "Top Hits", PuzzleID: 410, Revealed: true},
 		{Game: "travle", Variant: "", PuzzleID: 1398},
 		{Game: "songless", Variant: "Rock", PuzzleID: 410},
 		{Game: "travle", Variant: "usa", PuzzleID: 179},
 		{Game: "songless", Variant: "Hip Hop", PuzzleID: 410, Revealed: true},
-		{Game: "songless", Variant: "All", PuzzleID: 409, Revealed: true},
+		{Game: "songless", Variant: "Top Hits", PuzzleID: 409, Revealed: true},
 	}
 	cs := cards(boards)
 	if len(cs) != 4 {
@@ -39,7 +39,7 @@ func TestCardsGroupVariants(t *testing.T) {
 // All variants played: the card opens on the first one.
 func TestCardsAllPlayedSelectsFirst(t *testing.T) {
 	cs := cards([]store.Board{
-		{Game: "songless", Variant: "All", PuzzleID: 410, Revealed: true},
+		{Game: "songless", Variant: "Top Hits", PuzzleID: 410, Revealed: true},
 		{Game: "songless", Variant: "Rock", PuzzleID: 410, Revealed: true},
 	})
 	if len(cs) != 1 || cs[0].Selected != 0 {

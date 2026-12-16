@@ -129,7 +129,7 @@ func TestAwardLonely(t *testing.T) {
 func TestAwardWaitsForDayOver(t *testing.T) {
 	c := oldCrew(t)
 	c.s.SetGroupGames(c.g.ID, []string{"tusmo", "songless"})
-	c.add(t, c.alice, res("tusmo", "", 70, new(3), nil), res("songless", "All", 404, new(2), nil))
+	c.add(t, c.alice, res("tusmo", "", 70, new(3), nil), res("songless", "Top Hits", 404, new(2), nil))
 	c.s.Now = func() time.Time { return day(1).Add(-11 * time.Hour) } // 01:00 UTC
 	award(t, c)
 	if got := badgeDays(t, c, c.alice); got != nil {
