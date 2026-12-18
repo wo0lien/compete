@@ -45,3 +45,42 @@ func TestTravleStateVariant(t *testing.T) {
 		t.Fatalf("Today(usaca) = %d, %v; want the shared #179", today, ok)
 	}
 }
+
+// The site translates the words of its share text (issue #83). Texts built from
+// its share code and its /locales/base/<lang>.json, 2026-12-18.
+func TestTravleLanguages(t *testing.T) {
+	for _, tc := range []struct {
+		header          string
+		score, tiebreak *int
+	}{
+		{"(3 entfernt)", nil, new(3)},
+		{"(Schwieriger Modus) (1 entfernt) (2 Hinweise)", nil, new(1)},
+		{"(3 loin)", nil, new(3)},
+		{"(a 3)", nil, new(3)},
+		{"(偏离12次)", nil, new(12)},
+		{"(1 ヶ所離れています。)", nil, new(1)},
+		{"(3ヶ所離れています。)", nil, new(3)},
+		{"+0 (Perfekt)", new(-1), nil},
+		{"+0 (Parfait)", new(-1), nil},
+		{"+0 (🎌) (Perfect)", new(-1), nil}, // bonus round
+		{"(hard mode) +2", new(2), nil},
+		{"(hard mode) +0 (📝) (Perfect)", new(-1), nil},
+		{"+0 (1 hint)", new(0), nil},
+		{"+0 (indices)", new(0), nil}, // French leaves the count out
+	} {
+		got := Parse("#travle #1464 " + tc.header + "\n✅🟩\nhttps://travle.earth")
+		want := []Result{{Game: "travle", PuzzleID: 1464, Score: tc.score, Tiebreak: tc.tiebreak, Detail: map[string]any{"grid": "✅🟩"}}}
+		if !reflect.DeepEqual(got, want) {
+			t.Errorf("%s: got %+v, want %+v", tc.header, got, want)
+		}
+	}
+}
+
+// A wording we don't know is refused, never recorded as something it may not be.
+func TestTravleUnknownWording(t *testing.T) {
+	for _, header := range []string{"(3 blorp)", "+0 (Blorp)", "(blorp) +2", "+0 (🎌) (Blorp)", "(3)"} {
+		if got := Parse("#travle #1464 " + header + "\n✅🟩"); got != nil {
+			t.Errorf("%s: got %+v, want nil", header, got)
+		}
+	}
+}
