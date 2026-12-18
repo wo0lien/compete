@@ -3,6 +3,16 @@
 # release.yml refuses a vX.Y.Z tag without its entry here.
 
 [[release]]
+version = "v0.1.22"
+date = "2026-12-18"
+en = [
+  "Travle results are accepted in every language of the site, and in hard mode.",
+]
+fr = [
+  "Les résultats Travle sont acceptés dans toutes les langues du site, et en mode difficile.",
+]
+
+[[release]]
 version = "v0.1.21"
 date = "2026-12-16"
 en = [

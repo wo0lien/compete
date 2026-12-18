@@ -2,12 +2,9 @@ package games
 
 import (
 	"fmt"
-	"regexp"
 	"strings"
 	"time"
 )
-
-var travleRe = regexp.MustCompile(`^#travle(?:_(\w+))? #(\d+) (?:\+(\d+)( \(Perfect\))?|\((\d+) away\))`)
 
 var travle = Game{ID: "travle", Name: "Travle", URL: "https://travle.earth", Lang: "en",
 	Tags: []string{"geography", "english"}, Fail: "fail", TiebreakKind: "away", Parse: parseTravle, show: showTravle,
@@ -16,20 +13,20 @@ var travle = Game{ID: "travle", Name: "Travle", URL: "https://travle.earth", Lan
 // parseTravle: "+N" is a win with N guesses over the optimal path, and
 // "+0 (Perfect)" (each guess the next country of the route) is stored as -1 to
 // rank above +0; "(N away)" is a fail N countries short, which ranks fails by
-// closeness.
+// closeness. A wording we don't know is refused rather than guessed.
 func parseTravle(text string) []Result {
 	m := travleRe.FindStringSubmatch(text)
-	if m == nil {
+	if m == nil || m[6] != "" {
 		return nil
 	}
 	r := Result{Game: "travle", Variant: m[1], PuzzleID: atoi(m[2]), Detail: map[string]any{"grid": gridOf(text)}}
 	switch {
-	case m[4] != "":
+	case m[5] != "":
 		r.Score = new(-1)
 	case m[3] != "":
 		r.Score = new(atoi(m[3]))
 	default:
-		r.Tiebreak = new(atoi(m[5]))
+		r.Tiebreak = new(atoi(strings.TrimFunc(m[4], func(r rune) bool { return r < '0' || r > '9' })))
 	}
 	return []Result{r}
 }
