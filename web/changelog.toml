@@ -3,6 +3,16 @@
 # release.yml refuses a vX.Y.Z tag without its entry here.
 
 [[release]]
+version = "v0.1.23"
+date = "2026-12-24"
+en = [
+  "The meeple wears a Santa hat for the holidays. Merry Christmas!",
+]
+fr = [
+  "Le meeple porte un bonnet de Noël pour les fêtes. Joyeux Noël !",
+]
+
+[[release]]
 version = "v0.1.22"
 date = "2026-12-18"
 en = [
